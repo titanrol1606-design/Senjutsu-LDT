@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Senjutsu — Voie de l'Énergie Naturelle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --vert:#1B5E3B;--vert-med:#2D6A4F;--vert-clr:#52B788;--vert-pale:#D8F3DC;--vert-tres:#B7E4C7;
+  --or:#8A6000;--or-pale:#FFF8E1;--rouge:#6B1111;--rouge-pale:#FDECEA;
+  --bg:#F5F9F6;--txt:#2A2A2A;--txt-sec:#555;--brd:#C8DDD0;--page-bg:#FAFDF9;
+}
+html,body{height:100%;background:#1a2e1f;font-family:Georgia,serif}
+
+#wrap{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;
+  padding:2rem 1rem;
+}
+
+#book-container{
+  position:relative;
+  width:100%;max-width:640px;
+}
+
+/* Ombre de pages empilées */
+#book-container::before,#book-container::after{
+  content:'';position:absolute;
+  top:4px;left:-6px;right:6px;bottom:-4px;
+  background:#9abaa3;border-radius:4px 10px 10px 4px;z-index:0;
+}
+#book-container::after{
+  top:2px;left:-3px;right:3px;bottom:-2px;
+  background:#b0c9b5;
+}
+
+#book{
+  position:relative;z-index:1;
+  background:var(--page-bg);
+  border:1px solid var(--brd);
+  border-radius:3px 10px 10px 3px;
+  box-shadow:3px 3px 18px rgba(0,0,0,0.35);
+  overflow:hidden;
+  min-height:560px;
+  display:flex;flex-direction:column;
+}
+
+#spine{
+  position:absolute;top:0;left:0;bottom:0;width:8px;
+  background:linear-gradient(180deg,#0d3320 0%,var(--vert) 30%,var(--vert-med) 70%,#0d3320 100%);
+  z-index:2;
+}
+#spine-line{
+  position:absolute;top:0;left:8px;bottom:0;width:1px;
+  background:rgba(82,183,136,0.25);z-index:2;
+}
+
+#page{
+  flex:1;
+  padding:2rem 2rem 1.5rem 2.6rem;
+  animation:pagein .28s ease;
+}
+@keyframes pagein{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── COUVERTURE ── */
+.cover{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:520px;
+  background:linear-gradient(155deg,#0d3320 0%,var(--vert) 45%,var(--vert-med) 100%);
+  margin:-2rem -2rem -1.5rem -2.6rem;
+  padding:3rem 2.5rem;
+  text-align:center;
+}
+.cover svg{margin-bottom:1.8rem;opacity:.75}
+.cover h1{font-size:2.8rem;color:#fff;letter-spacing:.07em;margin-bottom:.3rem}
+.cover-rule{width:130px;height:1.5px;background:var(--or);margin:.9rem auto}
+.cover-sub{font-size:1.1rem;font-style:italic;color:var(--vert-clr);margin-bottom:.4rem}
+.cover-tagline{font-size:.85rem;font-style:italic;color:#9dcfb3;margin-top:.6rem}
+
+/* ── CONTENU ── */
+.page-meta{
+  display:flex;align-items:center;gap:.6rem;
+  border-bottom:2px solid var(--vert-clr);
+  padding-bottom:.45rem;margin-bottom:1rem;
+}
+.page-meta .num{font-size:.72rem;font-style:italic;color:var(--vert-clr);font-family:sans-serif}
+.tag{
+  display:inline-block;background:var(--vert);color:#fff;
+  font-family:sans-serif;font-size:.7rem;font-weight:700;
+  padding:2px 9px;border-radius:2px;letter-spacing:.06em;
+  margin-bottom:.7rem;
+}
+h2.stitle{
+  font-size:1.3rem;color:var(--vert);margin-bottom:.85rem;
+  border-left:4px solid var(--or);padding-left:.65rem;
+}
+h3.sub{
+  font-size:.92rem;color:var(--vert-med);font-weight:bold;
+  background:var(--vert-tres);
+  padding:4px 10px;margin:.9rem 0 .35rem;
+  border-left:3px solid var(--vert-med);
+  border-radius:0 3px 3px 0;
+  font-family:sans-serif;
+}
+p{font-size:.88rem;color:var(--txt);line-height:1.8;text-align:justify;margin-bottom:.65rem}
+blockquote{
+  border-left:4px solid var(--vert-med);background:var(--vert-pale);
+  padding:.65rem 1rem;margin:.85rem 0;border-radius:0 5px 5px 0;
+  font-style:italic;font-size:.87rem;color:var(--vert-med);line-height:1.7;
+}
+.avert,.info{border-radius:0 5px 5px 0;overflow:hidden;margin:.85rem 0}
+.avert{border-left:4px solid var(--rouge)}
+.info{border-left:4px solid var(--or)}
+.avert .head{background:var(--rouge);color:#fff;font-family:sans-serif;font-size:.75rem;font-weight:700;padding:5px 11px}
+.info .head{background:var(--or);color:#fff;font-family:sans-serif;font-size:.75rem;font-weight:700;padding:5px 11px}
+.avert .body{background:var(--rouge-pale);padding:.55rem .95rem;font-size:.85rem;color:var(--rouge);line-height:1.65}
+.info .body{background:var(--or-pale);padding:.55rem .95rem;font-size:.85rem;color:var(--or);line-height:1.65}
+ul.bl{list-style:none;margin:.35rem 0 .65rem}
+ul.bl li{font-size:.87rem;color:var(--txt);line-height:1.75;padding:2px 0 2px 1.1rem;position:relative}
+ul.bl li::before{content:"•";position:absolute;left:0;color:var(--vert-clr);font-weight:bold}
+table.st{width:100%;border-collapse:collapse;font-size:.82rem;margin:.85rem 0}
+table.st th{background:var(--vert);color:#fff;padding:6px 9px;text-align:left;font-family:sans-serif;font-weight:700;font-size:.75rem}
+table.st .s1 td{background:var(--vert-pale)}
+table.st .s2 td{background:var(--or-pale)}
+table.st .s3 td{background:var(--rouge-pale)}
+table.st td{padding:6px 9px;vertical-align:top;line-height:1.55;color:var(--txt)}
+table.st td:first-child{font-weight:700}
+table.st .s1 td:first-child{color:var(--vert)}
+table.st .s2 td:first-child{color:var(--or)}
+table.st .s3 td:first-child{color:var(--rouge)}
+
+/* ── FIN ── */
+.fin{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:460px;text-align:center;
+}
+.fin svg{opacity:.45;margin-bottom:1.2rem}
+.fin hr{width:80px;border:none;border-top:1px solid var(--vert-clr);margin:.9rem auto}
+.fin p{font-style:italic;font-size:1rem;color:var(--vert-med);text-align:center}
+
+/* ── NAVIGATION ── */
+#nav{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin-top:1.2rem;
+}
+.btn{
+  background:var(--vert);color:#fff;border:none;border-radius:6px;
+  padding:8px 20px;font-family:sans-serif;font-size:.85rem;cursor:pointer;
+  transition:background .15s,opacity .15s;
+}
+.btn:hover{background:var(--vert-med)}
+.btn:disabled{opacity:.35;cursor:default;background:var(--vert)}
+#ind{font-family:sans-serif;font-size:.78rem;color:#9dcfb3;min-width:72px;text-align:center}
+#dots{display:flex;gap:7px;justify-content:center;margin-top:.7rem}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.25);cursor:pointer;transition:background .2s;
+}
+.dot.on{background:var(--vert-clr)}
+
+/* Responsive */
+@media(max-width:500px){
+  #page{padding:1.4rem 1.2rem 1.2rem 1.8rem}
+  .cover h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="book-container">
+    <div id="book">
+      <div id="spine"></div>
+      <div id="spine-line"></div>
+      <div id="page"></div>
+    </div>
+  </div>
+  <div id="nav">
+    <button class="btn" id="prev" onclick="go(-1)">&#8592; Précédent</button>
+    <span id="ind"></span>
+    <button class="btn" id="next" onclick="go(1)">Suivant &#8594;</button>
+  </div>
+  <div id="dots"></div>
+</div>
+
+<script>
+const PAGES=[
+{type:'cover'},
+{num:'I',title:'Ce que peu de shinobi comprennent',html:`
+<p>Le monde est vivant. Non pas métaphoriquement — il l'est au sens propre. Chaque arbre, chaque souffle de vent, chaque ruisseau, chaque animal qui marche dans l'ombre porte en lui une énergie silencieuse, constante, sans âge. Les anciens l'appelaient l'énergie naturelle. La plupart des shinobi passent leur vie entière sans jamais la percevoir — non par manque de talent, mais parce qu'ils n'ont jamais appris à se taire assez longtemps pour l'entendre.</p>
+<p>Le Senjutsu est l'art de nouer un lien avec cette énergie. Non pas pour la posséder — elle n'appartient à personne —, mais pour lui permettre de s'intégrer à soi. Quand cela se produit vraiment, quand les trois courants coulent ensemble sans turbulence, quelque chose de rare se forme : un chakra d'une densité et d'une qualité que le ninjutsu ordinaire ne peut pas atteindre.</p>
+<blockquote>« On ne prend pas l'énergie naturelle. On lui permet de venir. Celui qui force n'obtiendra jamais que le bruit de sa propre agitation. »</blockquote>
+<p>C'est là que réside la difficulté fondamentale de cette voie. Un shinobi est formé à agir — vite, fort, avec intention. Le Senjutsu commence par l'inverse : s'immobiliser, se taire intérieurement, et écouter ce que la plupart des hommes ont appris à ignorer depuis l'enfance. Ce n'est pas une question de puissance. C'est une question de disposition.</p>
+`},
+{num:'II',title:'Les trois énergies',html:`
+<p>Tout être vivant fonctionne à partir de deux types d'énergie que chaque shinobi connaît, souvent sans jamais les avoir nommées. Le Senjutsu en introduit une troisième.</p>
+<h3 class="sub">L'énergie physique</h3>
+<p>C'est le corps — sa force, son endurance, sa résistance. C'est l'ancrage dans le monde matériel. En Senjutsu, elle joue un rôle particulier : c'est elle qui supporte le poids de l'intégration. Un corps épuisé tiendra beaucoup moins bien l'équilibre énergétique qu'un corps reposé et préparé.</p>
+<h3 class="sub">L'énergie spirituelle</h3>
+<p>C'est l'esprit — la volonté, la concentration, la profondeur du chakra intérieur. En Senjutsu, l'énergie spirituelle est l'équilibre. Un esprit agité empêche les trois énergies de se fondre proprement. Le calme mental n'est pas une qualité appréciable — c'est une condition absolue.</p>
+<h3 class="sub">L'énergie naturelle</h3>
+<p>Elle ne vient pas de vous. Elle est dans l'air, le sol, le bruissement des feuilles. Elle est partout, constante, subtile. Elle ne répond pas aux ordres. Elle s'intègre — ou elle ne s'intègre pas. Et quand elle s'intègre dans de mauvaises conditions, elle transforme ce qu'elle trouve.</p>
+`},
+{num:'II',title:"L'équilibre — la clé de tout",html:`
+<p>Le chakra senjutsu naît du mélange des trois énergies dans des proportions stables. Ce n'est pas un rapport mathématique fixe — c'est un état vivant que chaque praticien apprend à sentir, à calibrer et à maintenir. Il fluctue selon l'environnement, l'état du corps, l'humeur du moment. Le travail du praticien est de le ramener constamment à cet équilibre fragile, sans jamais le forcer.</p>
+<div class="avert">
+  <div class="head">⚠  Mise en garde — le déséquilibre</div>
+  <div class="body">Un excès d'énergie naturelle non maîtrisée remodèle ce qu'elle trouve. Des praticiens ont vu leurs traits se modifier, leur conscience se fragmenter, leur forme se rigidifier — parfois de façon permanente. Ce n'est pas une mise en garde théorique. Chaque signe d'alerte, si mineur soit-il, doit être pris au sérieux et signalé immédiatement.</div>
+</div>
+<blockquote>« La lenteur n'est pas une contrainte imposée. C'est la structure qui vous empêche de vous perdre. »</blockquote>
+`},
+{num:'III',title:'La transformation — comprendre le risque',html:`
+<p>La transformation n'est pas une légende. C'est la conséquence directe et documentée d'un déséquilibre. Elle se déroule en stades — et chaque stade est une occasion de l'arrêter, à condition de savoir le reconnaître.</p>
+<table class="st">
+  <tr><th>Stade</th><th>Signes observables</th><th>Réversibilité</th></tr>
+  <tr class="s1"><td>Stade 1</td><td>Regard figé, légère modification de peau, réflexes instinctifs inhabituels. Praticien encore lucide.</td><td>Facilement réversible — couper la connexion suffit.</td></tr>
+  <tr class="s2"><td>Stade 2</td><td>Modifications visibles. Comportement altéré. Conscience qui vacille entre lucidité et instinct pur.</td><td>Réversible avec aide extérieure. Difficile seul.</td></tr>
+  <tr class="s3"><td>Stade 3</td><td>Forme humaine significativement altérée. Perte de conscience de soi. Impossible de revenir seul.</td><td>Difficile — traces parfois permanentes.</td></tr>
+</table>
+<p>La plupart des praticiens n'atteignent jamais le stade 3. Non pas parce que la voie est sûre par défaut, mais parce que la formation existe précisément pour leur permettre de reconnaître le stade 1 avant qu'il progresse. C'est à cela que sert l'encadrement. Pas à surveiller. À protéger.</p>
+`},
+{num:'IV',title:'Pourquoi cette voie est difficile',html:`
+<p>Beaucoup s'approchent du Senjutsu avec l'idée qu'il s'agit d'une formation ordinaire — exigeante, certes, mais comparable à ce qu'ils ont déjà traversé. Ce n'est pas le cas. La difficulté du Senjutsu n'est pas physique. Elle est d'un autre ordre.</p>
+<h3 class="sub">Le problème de l'action</h3>
+<p>Depuis l'académie, un shinobi apprend à agir. Le Senjutsu commence par renverser cet ordre : pour percevoir l'énergie naturelle, il faut cesser d'agir — physiquement et mentalement. Pour quelqu'un formé à être toujours en mouvement, c'est presque insupportable au début. Et cette résistance est précisément ce que la formation travaille en premier.</p>
+<h3 class="sub">Le problème de la volonté</h3>
+<p>En Senjutsu, la volonté mal dirigée est un obstacle. Vouloir trop fort crée une tension intérieure qui repousse l'énergie naturelle. L'effort doit être doux, constant, et dépourvu d'ego. C'est pourquoi des shinobi très puissants échouent parfois là où des praticiens plus modestes réussissent.</p>
+<h3 class="sub">Le problème du temps</h3>
+<p>Il n'y a pas de raccourci. Un praticien qui tente d'aller trop vite ne développe pas les fondations nécessaires. Et quand le moment d'épreuve arrive — un combat, une surcharge, un choc émotionnel —, tout s'effondre.</p>
+<div class="info">
+  <div class="head">✦  Ce que ça signifie concrètement</div>
+  <div class="body">Attendez-vous à des semaines de travail sur des choses qui sembleront abstraites. Attendez-vous à douter. Attendez-vous à des sessions où il ne se passe rien de visible. C'est normal. C'est même le signe que vous suivez le bon chemin.</div>
+</div>
+`},
+{num:'V',title:'Ce que cette voie exige — et offre',html:`
+<p>Le Senjutsu n'est pas pour ceux qui cherchent la puissance rapide. Il est pour ceux qui peuvent accepter une progression lente et comprennent que chaque étape franchie dans les règles est une couche de sécurité supplémentaire — pas un obstacle.</p>
+<h3 class="sub">Ce que la voie demande</h3>
+<ul class="bl">
+  <li>La patience face à des progrès lents et peu visibles.</li>
+  <li>L'honnêteté — rapporter ce qu'on ressent vraiment, pas ce qu'on croit devoir ressentir.</li>
+  <li>La constance : pratiquer régulièrement, même peu, vaut mieux que des sessions rares et intenses.</li>
+  <li>L'écoute du Maître — il voit ce que vous ne pouvez pas voir depuis l'intérieur.</li>
+  <li>Signaler tout signe inhabituel, si mineur soit-il.</li>
+</ul>
+<h3 class="sub">Ce que la voie offre</h3>
+<ul class="bl">
+  <li>Un chakra d'une densité et d'une puissance qualitativement différentes.</li>
+  <li>Une perception de l'espace qui dépasse largement les sens ordinaires.</li>
+  <li>Un renforcement physique qui ne dépend pas uniquement de l'entraînement du corps.</li>
+  <li>L'accès au Mode Ermite — et avec lui, à des capacités que peu de shinobi ont jamais vues.</li>
+  <li>Une relation différente avec le monde naturel, permanente même hors des sessions.</li>
+</ul>
+<blockquote>« Le Senjutsu ne vous donne pas de pouvoir. Il vous ouvre à quelque chose qui existait déjà. »</blockquote>
+`},
+{num:'VI',title:"L'environnement et le silence intérieur",html:`
+<p>L'énergie naturelle n'est pas répartie uniformément dans le monde. Les forêts anciennes, les flancs de montagne, les bords de rivières profondes en sont denses. Les terrains dévastés par la guerre, les milieux fortement urbanisés en sont presque dépourvus. Pour un débutant, le choix de l'environnement n'est pas une préférence esthétique — c'est une condition pratique.</p>
+<p>Un aspirant qui tente de percevoir l'énergie naturelle dans un lieu hostile ne percevra rien — ou pire, percevra du bruit qu'il interprétera comme des signaux. C'est une source d'erreurs dont il est difficile de se défaire ensuite. Les premières perceptions doivent se faire dans des conditions favorables, avec un encadrement qui permet de distinguer le vrai du parasitage.</p>
+<h3 class="sub">Immobilité et silence intérieur</h3>
+<p>La première chose que demande le Senjutsu, c'est de s'arrêter. Pas de méditer au sens formel. S'arrêter. Physiquement et mentalement. Un corps en mouvement génère du chakra anarchique. Un esprit qui rumine filtre et déforme. Les deux doivent se synchroniser dans un état de calme actif — une présence entière et silencieuse.</p>
+<p>Pour la plupart des débutants, les premières tentatives d'immobilité révèlent une agitation intérieure qu'ils n'avaient jamais remarquée. C'est normal. C'est même le début du travail.</p>
+`},
+{num:'Conclusion',title:'Avant votre premier pas',html:`
+<p>Ce document n'est pas un manuel de techniques. Ce n'est pas non plus un programme de formation. C'est une introduction — une façon de vous donner les mots pour comprendre ce dans quoi vous vous apprêtez à entrer, ou ce dans quoi vous venez d'entrer sans encore en avoir toutes les clés.</p>
+<p>Si vous repartez de cette lecture avec une seule chose, que ce soit celle-ci : le Senjutsu ne se maîtrise pas en cherchant à le maîtriser. Il se découvre en apprenant à s'effacer — à faire de la place pour quelque chose de plus grand que soi. Tout le reste découle de là.</p>
+<blockquote>« Que la nature vous trouve prêt. »</blockquote>
+`},
+{type:'end'}
+];
+
+let cur=0;
+
+function render(i){
+  const p=PAGES[i],el=document.getElementById('page');
+  el.style.animation='none';el.offsetHeight;el.style.animation='pagein .28s ease';
+
+  if(p.type==='cover'){
+    el.innerHTML=`<div class="cover">
+      <svg width="96" height="96" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(82,183,136,.3)" stroke-width="1"/>
+        <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(82,183,136,.45)" stroke-width="1"/>
+        <circle cx="50" cy="50" r="21" fill="none" stroke="rgba(82,183,136,.65)" stroke-width="1"/>
+        <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(82,183,136,.35)" stroke-width=".8"/>
+        <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(82,183,136,.35)" stroke-width=".8"/>
+        <path d="M50 24 C67 35 67 65 50 76 C33 65 33 35 50 24Z" fill="none" stroke="rgba(82,183,136,.8)" stroke-width="1.3"/>
+        <line x1="50" y1="25" x2="50" y2="75" stroke="rgba(82,183,136,.5)" stroke-width=".7"/>
+        <line x1="38" y1="40" x2="62" y2="40" stroke="rgba(82,183,136,.3)" stroke-width=".6"/>
+        <line x1="35" y1="50" x2="65" y2="50" stroke="rgba(82,183,136,.3)" stroke-width=".6"/>
+        <line x1="38" y1="60" x2="62" y2="60" stroke="rgba(82,183,136,.3)" stroke-width=".6"/>
+      </svg>
+      <h1>LE SENJUTSU</h1>
+      <div class="cover-rule"></div>
+      <div class="cover-sub">Voie de l'Énergie Naturelle</div>
+      <div class="cover-tagline">Introduction à l'usage des initiés</div>
+    </div>`;
+  } else if(p.type==='end'){
+    el.innerHTML=`<div class="fin">
+      <svg width="80" height="80" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#52B788" stroke-width="1"/>
+        <path d="M50 20 C68 33 68 67 50 80 C32 67 32 33 50 20Z" fill="none" stroke="#52B788" stroke-width="1.2"/>
+        <line x1="50" y1="21" x2="50" y2="79" stroke="#52B788" stroke-width=".7"/>
+      </svg>
+      <hr>
+      <p>Que la nature vous trouve prêt.</p>
+    </div>`;
+  } else {
+    el.innerHTML=`
+      <div class="page-meta"><span class="num">§ ${p.num}</span></div>
+      <div class="tag">SENJUTSU</div>
+      <h2 class="stitle">${p.title}</h2>
+      ${p.html}`;
+  }
+
+  document.getElementById('ind').textContent=`${i+1} / ${PAGES.length}`;
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===PAGES.length-1;
+  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+
+function go(d){cur=Math.max(0,Math.min(PAGES.length-1,cur+d));render(cur)}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+
+const dc=document.getElementById('dots');
+PAGES.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>{cur=i;render(i)};
+  dc.appendChild(d);
+});
+
+render(0);
+</script>
+</body>
+</html>
